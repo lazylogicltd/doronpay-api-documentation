@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DoronPay Unified API (BETA)</title>
+    <title>DoronPay Unified API Reference</title>
     <meta
       name="description"
       content="Production API reference for the DoronPay Unified API — custody, trading, ramp, crypto remittance, payouts, and merchant self-service endpoints."
@@ -189,7 +189,7 @@
       </aside>
       <main class="main">
         <header class="page-hero" id="overview">
-          <span class="eyebrow">API Reference (BETA)</span>
+          <span class="eyebrow">API Reference</span>
           <h1>DoronPay Unified API</h1>
           <p>
             Custody, trading, ramp, crypto remittance, payouts, and merchant
@@ -292,7 +292,46 @@
                     <div class="code-panel__title">cURL</div>
                     <pre><code>curl -X POST &#x27;https://doronpay.com/api/hub/token&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;merchantId&quot;: &quot;681111111111111111111111&quot;, &quot;apikey&quot;: &quot;00000000-0000-4000-8000-000000000000&quot;, &quot;operation&quot;: &quot;DEBIT&quot;}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Generate HanyPay DEBIT token
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;apikey&quot;: &quot;00000000-0000-4000-8000-000000000000&quot;,
+  &quot;operation&quot;: &quot;DEBIT&quot;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Generate HanyPay CREDIT token
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;apikey&quot;: &quot;00000000-0000-4000-8000-000000000000&quot;,
+  &quot;operation&quot;: &quot;CREDIT&quot;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Generate token with default
+                    operation
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;apikey&quot;: &quot;00000000-0000-4000-8000-000000000000&quot;
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -300,11 +339,15 @@
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Access token generated successfully&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Token generated successfully&quot;,
+  &quot;data&quot;: {
+    &quot;token&quot;: &quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;,
+    &quot;expiresIn&quot;: &quot;24h&quot;,
+    &quot;operation&quot;: &quot;DEBIT&quot;
+  }
 }</code></pre>
                   </div>
                 </div>
@@ -363,12 +406,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Custody asset wallet ready&quot;,
@@ -419,12 +463,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Asset wallet&quot;,
@@ -472,12 +517,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Custody wallet ready&quot;,
@@ -528,12 +574,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Wallet summary&quot;,
@@ -593,12 +640,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit address ready&quot;,
@@ -651,12 +699,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit address rotated successfully&quot;,
@@ -707,7 +756,93 @@
                     <pre><code>curl -X POST &#x27;https://doronpay.com/api/hub/custody/deposits&#x27; \
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;merchantId&quot;: &quot;681111111111111111111111&quot;, &quot;endCustomerId&quot;: &quot;customer_001&quot;, &quot;externalTransactionId&quot;: &quot;dep_001&quot;, &quot;amount&quot;: 100, &quot;currency&quot;: &quot;GHS&quot;, &quot;description&quot;: &quot;Fund customer GHS custody wallet&quot;, &quot;callbackUrl&quot;: &quot;https://merchant.example.com/callback&quot;, &quot;rail&quot;: &quot;MOMO&quot;, &quot;target&quot;: {&quot;network&quot;: &quot;FIAT&quot;, &quot;asset&quot;: &quot;GHS&quot;}, &quot;source&quot;: {&quot;type&quot;: &quot;MOMO&quot;, &quot;provider&quot;: &quot;MTN&quot;, &quot;phoneNumber&quot;: &quot;0240000000&quot;, &quot;accountName&quot;: &quot;John Doe&quot;}, &quot;idempotencyKey&quot;: &quot;custody-dep-001&quot;}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Fiat MOMO custody deposit
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;endCustomerId&quot;: &quot;customer_001&quot;,
+  &quot;externalTransactionId&quot;: &quot;dep_001&quot;,
+  &quot;amount&quot;: 100,
+  &quot;currency&quot;: &quot;GHS&quot;,
+  &quot;description&quot;: &quot;Fund customer GHS custody wallet&quot;,
+  &quot;callbackUrl&quot;: &quot;https://merchant.example.com/callback&quot;,
+  &quot;rail&quot;: &quot;MOMO&quot;,
+  &quot;target&quot;: {
+    &quot;network&quot;: &quot;FIAT&quot;,
+    &quot;asset&quot;: &quot;GHS&quot;
+  },
+  &quot;source&quot;: {
+    &quot;type&quot;: &quot;MOMO&quot;,
+    &quot;provider&quot;: &quot;MTN&quot;,
+    &quot;phoneNumber&quot;: &quot;0240000000&quot;,
+    &quot;accountName&quot;: &quot;John Doe&quot;
+  },
+  &quot;idempotencyKey&quot;: &quot;custody-dep-001&quot;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; NGN bank custody deposit
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;endCustomerId&quot;: &quot;customer_002&quot;,
+  &quot;amount&quot;: 5000,
+  &quot;currency&quot;: &quot;NGN&quot;,
+  &quot;description&quot;: &quot;Fund customer NGN custody wallet&quot;,
+  &quot;callbackUrl&quot;: &quot;https://merchant.example.com/callback&quot;,
+  &quot;rail&quot;: &quot;BANK&quot;,
+  &quot;target&quot;: {
+    &quot;network&quot;: &quot;FIAT&quot;,
+    &quot;asset&quot;: &quot;NGN&quot;
+  },
+  &quot;source&quot;: {
+    &quot;type&quot;: &quot;BANK&quot;,
+    &quot;accountNumber&quot;: &quot;0123456789&quot;,
+    &quot;accountName&quot;: &quot;John Doe&quot;,
+    &quot;issuer&quot;: &quot;gtbank&quot;,
+    &quot;bankCode&quot;: &quot;058&quot;
+  },
+  &quot;idempotencyKey&quot;: &quot;custody-dep-ngn-001&quot;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Crypto custody deposit
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;endCustomerId&quot;: &quot;customer_003&quot;,
+  &quot;amount&quot;: 25,
+  &quot;currency&quot;: &quot;USDT&quot;,
+  &quot;description&quot;: &quot;Fund customer USDT custody wallet&quot;,
+  &quot;callbackUrl&quot;: &quot;https://merchant.example.com/callback&quot;,
+  &quot;rail&quot;: &quot;CRYPTO&quot;,
+  &quot;target&quot;: {
+    &quot;network&quot;: &quot;TRC20&quot;,
+    &quot;asset&quot;: &quot;USDT&quot;
+  },
+  &quot;source&quot;: {
+    &quot;type&quot;: &quot;CRYPTO&quot;,
+    &quot;network&quot;: &quot;TRC20&quot;,
+    &quot;asset&quot;: &quot;USDT&quot;,
+    &quot;walletAddress&quot;: &quot;TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE&quot;
+  },
+  &quot;idempotencyKey&quot;: &quot;custody-dep-usdt-001&quot;
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -715,7 +850,7 @@
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Custody deposit initiated&quot;,
@@ -771,12 +906,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit credited successfully&quot;,
@@ -825,6 +961,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -832,21 +969,25 @@
                         <td><code>assetWalletId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>custodyWalletId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -867,12 +1008,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Withdrawal list&quot;,
@@ -925,7 +1067,33 @@
                     <pre><code>curl -X POST &#x27;https://doronpay.com/api/hub/custody/withdrawals&#x27; \
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;assetWalletId&quot;: &quot;682222222222222222222222&quot;, &quot;destinationAddress&quot;: &quot;TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE&quot;, &quot;amount&quot;: 25, &quot;feeAmount&quot;: 1, &quot;clientReference&quot;: &quot;wd_001&quot;, &quot;idempotencyKey&quot;: &quot;custody-wd-001&quot;, &quot;autoPayoutEnabled&quot;: true, &quot;metadata&quot;: {&quot;appId&quot;: &quot;681111111111111111111111&quot;, &quot;callbackUrl&quot;: &quot;https://merchant.example.com/callback&quot;, &quot;accountName&quot;: &quot;John Doe&quot;, &quot;accountIssuer&quot;: &quot;USDT&quot;, &quot;accountType&quot;: &quot;trc20&quot;, &quot;serviceType&quot;: &quot;CRYPTO&quot;, &quot;description&quot;: &quot;Customer custody withdrawal&quot;}}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Crypto withdrawal
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;assetWalletId&quot;: &quot;682222222222222222222222&quot;,
+  &quot;destinationAddress&quot;: &quot;TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE&quot;,
+  &quot;amount&quot;: 25,
+  &quot;feeAmount&quot;: 1,
+  &quot;clientReference&quot;: &quot;wd_001&quot;,
+  &quot;idempotencyKey&quot;: &quot;custody-wd-001&quot;,
+  &quot;autoPayoutEnabled&quot;: true,
+  &quot;metadata&quot;: {
+    &quot;appId&quot;: &quot;681111111111111111111111&quot;,
+    &quot;callbackUrl&quot;: &quot;https://merchant.example.com/callback&quot;,
+    &quot;accountName&quot;: &quot;John Doe&quot;,
+    &quot;accountIssuer&quot;: &quot;USDT&quot;,
+    &quot;accountType&quot;: &quot;trc20&quot;,
+    &quot;serviceType&quot;: &quot;CRYPTO&quot;,
+    &quot;description&quot;: &quot;Customer custody withdrawal&quot;
+  }
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -933,7 +1101,7 @@
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Withdrawal request created&quot;,
@@ -985,12 +1153,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Withdrawal approved&quot;,
@@ -1042,12 +1211,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Withdrawal marked failed&quot;,
@@ -1101,12 +1271,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Withdrawal marked processing&quot;,
@@ -1158,12 +1329,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Withdrawal marked sent&quot;,
@@ -1220,12 +1392,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Trade executed&quot;,
@@ -1262,6 +1435,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1269,16 +1443,19 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>assetWalletId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -1299,12 +1476,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Trade executions&quot;,
@@ -1341,6 +1519,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1348,21 +1527,25 @@
                         <td><code>baseAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>quoteAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -1383,12 +1566,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Trading pairs&quot;,
@@ -1436,12 +1620,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Quote created&quot;,
@@ -1492,12 +1677,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Trade quote&quot;,
@@ -1544,6 +1730,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1551,11 +1738,13 @@
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -1576,12 +1765,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Cached crypto rates&quot;,
@@ -1622,6 +1812,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1629,21 +1820,25 @@
                         <td><code>pairCode</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>baseAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>quoteAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>maxAgeSeconds</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -1664,12 +1859,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Cached crypto rate&quot;,
@@ -1726,12 +1922,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Transaction created successfully&quot;,
@@ -1788,12 +1985,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Transaction created successfully&quot;,
@@ -1850,12 +2048,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Transaction created successfully&quot;,
@@ -1915,12 +2114,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Decrypted payment data&quot;,
@@ -1967,12 +2167,13 @@
                     <pre><code>curl -X GET &#x27;https://doronpay.com/api/hub/public-key&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Public key&quot;,
@@ -2020,12 +2221,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Wallet balance&quot;,
@@ -2084,12 +2286,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Checkout generated&quot;,
@@ -2141,12 +2344,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Enquiry result&quot;,
@@ -2202,12 +2406,13 @@
                     <pre><code>curl -X GET &#x27;https://doronpay.com/api/hub/checkout/status/{id}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Checkout status&quot;,
@@ -2248,6 +2453,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2255,21 +2461,25 @@
                         <td><code>startDate</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>endDate</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>search</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -2290,12 +2500,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Filtered transactions&quot;,
@@ -2341,12 +2552,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Transaction status&quot;,
@@ -2397,12 +2609,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;V2 transaction summary&quot;,
@@ -2453,12 +2666,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Legacy transaction summary&quot;,
@@ -2504,12 +2718,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Transaction details&quot;,
@@ -2553,6 +2768,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2560,6 +2776,7 @@
                         <td><code>transferId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -2580,12 +2797,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Transfer crypto hashes&quot;,
@@ -2637,12 +2855,13 @@
                     <pre><code>curl -X GET &#x27;https://doronpay.com/api/hub/banks/get&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Supported banks&quot;,
@@ -2692,12 +2911,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;API key generated&quot;,
@@ -2747,12 +2967,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Merchant apps list&quot;,
@@ -2798,12 +3019,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Merchant app&quot;,
@@ -2851,12 +3073,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Merchant app created&quot;,
@@ -2904,12 +3127,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;App updated&quot;,
@@ -2957,12 +3181,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;App updated&quot;,
@@ -3023,12 +3248,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3080,12 +3306,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3142,12 +3369,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3204,12 +3432,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3256,12 +3485,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3318,12 +3548,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3381,12 +3612,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3446,12 +3678,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3512,12 +3745,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3575,12 +3809,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3640,12 +3875,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3698,12 +3934,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3758,12 +3995,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3825,12 +4063,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3879,12 +4118,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3935,12 +4175,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -3993,12 +4234,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -4051,12 +4293,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -4109,12 +4352,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -4175,12 +4419,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Quote created&quot;,
@@ -4232,12 +4477,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Quote details&quot;,
@@ -4289,12 +4535,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Quote cancelled&quot;,
@@ -4349,12 +4596,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Quote executed&quot;,
@@ -4393,6 +4641,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -4400,51 +4649,61 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>sourceNetwork</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>sourceAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>destinationCurrency</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>externalReference</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>dateFrom</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>dateTo</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -4465,12 +4724,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Quote list&quot;,
@@ -4530,12 +4790,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit intent created or reused&quot;,
@@ -4596,12 +4857,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;External-address monitor intent created or reused&quot;,
@@ -4655,12 +4917,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit intent&quot;,
@@ -4706,6 +4969,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -4713,16 +4977,19 @@
                         <td><code>address</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -4743,12 +5010,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit events&quot;,
@@ -4804,12 +5072,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Deposit intent retired&quot;,
@@ -4859,6 +5128,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -4866,46 +5136,55 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>fromEndCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>toEndCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>assetWalletId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>network</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>asset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -4926,12 +5205,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Custody transfers&quot;,
@@ -4988,12 +5268,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Custody transfer created&quot;,
@@ -5051,7 +5332,37 @@
                     <pre><code>curl -X POST &#x27;https://doronpay.com/api/hub/custody/ramp/execute&#x27; \
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;quoteRef&quot;: &quot;RAMPQ-20260630-0001&quot;, &quot;idempotencyKey&quot;: &quot;ramp-exec-001&quot;, &quot;paymentConfirmed&quot;: true, &quot;paymentReference&quot;: &quot;MOMO-REF-001&quot;, &quot;performedBy&quot;: &quot;merchant-admin&quot;}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Execute ON_RAMP after fiat payment
+                    confirmation
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;quoteRef&quot;: &quot;RAMPQ-20260630-0001&quot;,
+  &quot;idempotencyKey&quot;: &quot;ramp-exec-001&quot;,
+  &quot;paymentConfirmed&quot;: true,
+  &quot;paymentReference&quot;: &quot;MOMO-REF-001&quot;,
+  &quot;performedBy&quot;: &quot;merchant-admin&quot;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Execute OFF_RAMP from custody
+                    wallet
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;quoteRef&quot;: &quot;RAMPQ-20260630-0002&quot;,
+  &quot;idempotencyKey&quot;: &quot;ramp-exec-002&quot;,
+  &quot;performedBy&quot;: &quot;merchant-admin&quot;
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -5059,7 +5370,7 @@
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Ramp quote executed&quot;,
@@ -5096,6 +5407,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5103,31 +5415,37 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>Yes</td>
+                        <td>Merchant identifier</td>
                       </tr>
                       <tr>
                         <td><code>direction</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>assetWalletId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -5148,12 +5466,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Ramp execution list&quot;,
@@ -5196,6 +5515,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5203,11 +5523,13 @@
                         <td><code>executionRef</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>Yes</td>
+                        <td>Merchant identifier</td>
                       </tr>
                     </tbody>
                   </table>
@@ -5228,12 +5550,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Ramp execution&quot;,
@@ -5280,6 +5603,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5287,6 +5611,7 @@
                         <td><code>executionRef</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -5309,12 +5634,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;External settlement completed&quot;,
@@ -5363,7 +5689,60 @@
                     <pre><code>curl -X POST &#x27;https://doronpay.com/api/hub/custody/ramp/quote&#x27; \
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;merchantId&quot;: &quot;681111111111111111111111&quot;, &quot;appId&quot;: &quot;682222222222222222222222&quot;, &quot;direction&quot;: &quot;ON_RAMP&quot;, &quot;endCustomerId&quot;: &quot;customer_001&quot;, &quot;fiatCurrency&quot;: &quot;GHS&quot;, &quot;cryptoAsset&quot;: &quot;USDT&quot;, &quot;network&quot;: &quot;TRC20&quot;, &quot;sourceAmount&quot;: 100, &quot;destinationAssetWalletId&quot;: &quot;683333333333333333333333&quot;, &quot;settlementMode&quot;: &quot;CUSTOMER_CUSTODY_WALLET&quot;, &quot;fiatPaymentMethod&quot;: &quot;MOMO&quot;, &quot;fiatProvider&quot;: &quot;MTN&quot;, &quot;collectionDetails&quot;: {&quot;phoneNumber&quot;: &quot;0240000000&quot;}, &quot;quoteIdempotencyKey&quot;: &quot;ramp-quote-001&quot;}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; ON_RAMP to customer custody wallet
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;appId&quot;: &quot;682222222222222222222222&quot;,
+  &quot;direction&quot;: &quot;ON_RAMP&quot;,
+  &quot;endCustomerId&quot;: &quot;customer_001&quot;,
+  &quot;fiatCurrency&quot;: &quot;GHS&quot;,
+  &quot;cryptoAsset&quot;: &quot;USDT&quot;,
+  &quot;network&quot;: &quot;TRC20&quot;,
+  &quot;sourceAmount&quot;: 100,
+  &quot;destinationAssetWalletId&quot;: &quot;683333333333333333333333&quot;,
+  &quot;settlementMode&quot;: &quot;CUSTOMER_CUSTODY_WALLET&quot;,
+  &quot;fiatPaymentMethod&quot;: &quot;MOMO&quot;,
+  &quot;fiatProvider&quot;: &quot;MTN&quot;,
+  &quot;collectionDetails&quot;: {
+    &quot;phoneNumber&quot;: &quot;0240000000&quot;
+  },
+  &quot;quoteIdempotencyKey&quot;: &quot;ramp-quote-001&quot;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; OFF_RAMP from custody wallet to
+                    fiat payout
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;direction&quot;: &quot;OFF_RAMP&quot;,
+  &quot;endCustomerId&quot;: &quot;customer_001&quot;,
+  &quot;fiatCurrency&quot;: &quot;GHS&quot;,
+  &quot;cryptoAsset&quot;: &quot;USDT&quot;,
+  &quot;network&quot;: &quot;TRC20&quot;,
+  &quot;sourceAmount&quot;: 10,
+  &quot;sourceAssetWalletId&quot;: &quot;683333333333333333333333&quot;,
+  &quot;settlementMode&quot;: &quot;FIAT_PAYOUT&quot;,
+  &quot;fiatPayoutDetails&quot;: {
+    &quot;rail&quot;: &quot;MOMO&quot;,
+    &quot;provider&quot;: &quot;MTN&quot;,
+    &quot;phoneNumber&quot;: &quot;0240000000&quot;,
+    &quot;accountName&quot;: &quot;John Doe&quot;
+  },
+  &quot;quoteIdempotencyKey&quot;: &quot;ramp-quote-002&quot;
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -5371,7 +5750,7 @@
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Ramp quote created&quot;,
@@ -5408,6 +5787,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5415,26 +5795,31 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>Yes</td>
+                        <td>Merchant identifier</td>
                       </tr>
                       <tr>
                         <td><code>direction</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -5455,12 +5840,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Ramp quote list&quot;,
@@ -5499,6 +5885,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5506,11 +5893,13 @@
                         <td><code>quoteRef</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>Yes</td>
+                        <td>Merchant identifier</td>
                       </tr>
                     </tbody>
                   </table>
@@ -5531,12 +5920,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Ramp quote&quot;,
@@ -5595,12 +5985,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -5660,12 +6051,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -5718,12 +6110,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -5778,12 +6171,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -5831,12 +6225,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -5876,6 +6271,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5883,6 +6279,7 @@
                         <td><code>roleId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -5905,12 +6302,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -5950,6 +6348,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -5957,6 +6356,7 @@
                         <td><code>roleId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -5977,12 +6377,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6022,6 +6423,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6029,6 +6431,7 @@
                         <td><code>roleId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6051,12 +6454,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6111,12 +6515,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6164,12 +6569,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6209,6 +6615,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6216,6 +6623,7 @@
                         <td><code>appId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6238,12 +6646,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6285,6 +6694,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6292,6 +6702,7 @@
                         <td><code>appId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6314,12 +6725,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6384,12 +6796,13 @@
   -d &#x27;{}&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6438,6 +6851,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6445,21 +6859,25 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>assetWalletId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6480,12 +6898,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6532,6 +6951,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6539,6 +6959,7 @@
                         <td><code>executionId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6559,12 +6980,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6601,6 +7023,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6608,21 +7031,25 @@
                         <td><code>baseAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>quoteAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6643,12 +7070,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6688,6 +7116,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6695,6 +7124,7 @@
                         <td><code>pairId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6715,12 +7145,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6757,6 +7188,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6764,21 +7196,25 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>pairCode</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6799,12 +7235,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6844,6 +7281,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6851,6 +7289,7 @@
                         <td><code>quoteId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6871,12 +7310,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -6918,6 +7358,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -6925,21 +7366,25 @@
                         <td><code>pairCode</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>baseAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>quoteAsset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6960,12 +7405,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7012,6 +7458,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7019,6 +7466,7 @@
                         <td><code>pairCode</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7039,12 +7487,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7094,6 +7543,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7101,26 +7551,37 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional merchant ObjectId. Leave empty when merchant
+                          is resolved from the authenticated token.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional execution status filter. Empty string is
+                          accepted.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>direction</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Optional direction filter: ON_RAMP or OFF_RAMP.</td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Page number. Defaults to 1.</td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Page size. Defaults to 10, max 200.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -7141,16 +7602,23 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant ramp executions returned successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Ramp executions retrieved successfully&quot;,
+  &quot;data&quot;: [],
+  &quot;pagination&quot;: {
+    &quot;page&quot;: 1,
+    &quot;limit&quot;: 10,
+    &quot;total&quot;: 0,
+    &quot;pages&quot;: 0
+  }
 }</code></pre>
                   </div>
                 </div>
@@ -7187,6 +7655,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7194,26 +7663,37 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional merchant ObjectId. Leave empty when merchant
+                          is resolved from the authenticated token.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional quote status filter. Empty string is
+                          accepted.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>direction</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Optional direction filter: ON_RAMP or OFF_RAMP.</td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Page number. Defaults to 1.</td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Page size. Defaults to 10, max 200.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -7234,16 +7714,23 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant ramp quotes returned successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Ramp quotes retrieved successfully&quot;,
+  &quot;data&quot;: [],
+  &quot;pagination&quot;: {
+    &quot;page&quot;: 1,
+    &quot;limit&quot;: 10,
+    &quot;total&quot;: 0,
+    &quot;pages&quot;: 0
+  }
 }</code></pre>
                   </div>
                 </div>
@@ -7289,6 +7776,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7296,31 +7784,37 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>network</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>asset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7341,12 +7835,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7393,6 +7888,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7400,6 +7896,7 @@
                         <td><code>addressId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7420,12 +7917,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7470,6 +7968,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7477,31 +7976,37 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>network</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>asset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7522,12 +8027,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7574,6 +8080,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7581,6 +8088,7 @@
                         <td><code>assetWalletId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7601,12 +8109,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7646,6 +8155,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7653,31 +8163,37 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>network</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>asset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7698,12 +8214,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7750,6 +8267,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7757,6 +8275,7 @@
                         <td><code>depositId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7777,12 +8296,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7822,6 +8342,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7829,31 +8350,37 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>network</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>asset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7874,12 +8401,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7924,6 +8452,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -7931,6 +8460,7 @@
                         <td><code>walletId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -7951,12 +8481,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -7999,6 +8530,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8006,31 +8538,37 @@
                         <td><code>endCustomerId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>network</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>asset</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -8051,12 +8589,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -8103,6 +8642,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8110,6 +8650,7 @@
                         <td><code>withdrawalId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -8130,12 +8671,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -8186,6 +8728,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8193,26 +8736,31 @@
                         <td><code>accountId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>direction</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>type</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -8233,12 +8781,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -8285,6 +8834,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8292,6 +8842,7 @@
                         <td><code>id</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -8312,12 +8863,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -8358,6 +8910,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8365,26 +8918,31 @@
                         <td><code>walletType</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>currency</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>active</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -8405,12 +8963,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -8455,6 +9014,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8462,6 +9022,7 @@
                         <td><code>id</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td></td>
                       </tr>
                     </tbody>
                   </table>
@@ -8482,12 +9043,13 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
   &quot;message&quot;: &quot;Success&quot;,
@@ -8541,6 +9103,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8548,36 +9111,57 @@
                         <td><code>merchantId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional merchant ObjectId. Only sources owned by this
+                          merchant are returned.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>appId</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional app ObjectId. Use when sources are
+                          app-specific.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>status</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional source status filter such as ACTIVE or
+                          DISABLED.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>sourceCode</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional source code filter such as DEFAULT,
+                          ACME_QUOTES, or USDT_GHS_LP.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>isDefault</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>
+                          Optional boolean-like filter for default sources.
+                        </td>
                       </tr>
                       <tr>
                         <td><code>page</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Page number for paginated results.</td>
                       </tr>
                       <tr>
                         <td><code>limit</code></td>
                         <td>query</td>
                         <td>No</td>
+                        <td>Maximum number of records to return.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -8598,16 +9182,35 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant treasury sources retrieved successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Merchant treasury sources retrieved successfully&quot;,
+  &quot;data&quot;: [
+    {
+      &quot;_id&quot;: &quot;686000000000000000000001&quot;,
+      &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+      &quot;sourceCode&quot;: &quot;ACME_QUOTES&quot;,
+      &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+      &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+      &quot;status&quot;: &quot;ACTIVE&quot;,
+      &quot;isDefault&quot;: true,
+      &quot;createdAt&quot;: &quot;2026-07-02T09:55:00.000Z&quot;
+    }
+  ],
+  &quot;pagination&quot;: {
+    &quot;page&quot;: 1,
+    &quot;limit&quot;: 20,
+    &quot;total&quot;: 1,
+    &quot;pages&quot;: 1
+  },
+  &quot;requestId&quot;: &quot;mts_1782986100000_ab12cd3&quot;
 }</code></pre>
                   </div>
                 </div>
@@ -8658,7 +9261,118 @@
                     <pre><code>curl -X POST &#x27;https://doronpay.com/api/treasury/merchant-treasury-sources&#x27; \
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;merchantId&quot;: &quot;681111111111111111111111&quot;, &quot;sourceCode&quot;: &quot;ACME_QUOTES&quot;, &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;, &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;, &quot;isDefault&quot;: true, &quot;timeoutMs&quot;: 10000, &quot;ttlSeconds&quot;: 300, &quot;authType&quot;: &quot;HMAC_SHA256&quot;, &quot;authConfig&quot;: {&quot;hmacSecret&quot;: &quot;merchant_shared_secret&quot;, &quot;hmacSignatureHeaderName&quot;: &quot;x-doronpay-signature&quot;, &quot;hmacTimestampHeaderName&quot;: &quot;x-doronpay-timestamp&quot;}, &quot;headers&quot;: {&quot;x-merchant-channel&quot;: &quot;DORONPAY&quot;}, &quot;allowedPairs&quot;: [{&quot;sourceAsset&quot;: &quot;USDT&quot;, &quot;destinationCurrency&quot;: &quot;GHS&quot;}, {&quot;sourceAsset&quot;: &quot;BTC&quot;, &quot;destinationCurrency&quot;: &quot;USDT&quot;}], &quot;metadata&quot;: {&quot;environment&quot;: &quot;production&quot;}}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; HMAC secured merchant quote source
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;sourceCode&quot;: &quot;ACME_QUOTES&quot;,
+  &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+  &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+  &quot;isDefault&quot;: true,
+  &quot;timeoutMs&quot;: 10000,
+  &quot;ttlSeconds&quot;: 300,
+  &quot;authType&quot;: &quot;HMAC_SHA256&quot;,
+  &quot;authConfig&quot;: {
+    &quot;hmacSecret&quot;: &quot;merchant_shared_secret&quot;,
+    &quot;hmacSignatureHeaderName&quot;: &quot;x-doronpay-signature&quot;,
+    &quot;hmacTimestampHeaderName&quot;: &quot;x-doronpay-timestamp&quot;
+  },
+  &quot;headers&quot;: {
+    &quot;x-merchant-channel&quot;: &quot;DORONPAY&quot;
+  },
+  &quot;allowedPairs&quot;: [
+    {
+      &quot;sourceAsset&quot;: &quot;USDT&quot;,
+      &quot;destinationCurrency&quot;: &quot;GHS&quot;
+    },
+    {
+      &quot;sourceAsset&quot;: &quot;BTC&quot;,
+      &quot;destinationCurrency&quot;: &quot;USDT&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;environment&quot;: &quot;production&quot;
+  }
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Bearer token secured source
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;sourceCode&quot;: &quot;BANK_ENGINE&quot;,
+  &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+  &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+  &quot;isDefault&quot;: true,
+  &quot;timeoutMs&quot;: 10000,
+  &quot;ttlSeconds&quot;: 300,
+  &quot;authType&quot;: &quot;BEARER_TOKEN&quot;,
+  &quot;authConfig&quot;: {
+    &quot;token&quot;: &quot;secret_token_value&quot;
+  },
+  &quot;headers&quot;: {
+    &quot;x-merchant-channel&quot;: &quot;DORONPAY&quot;
+  },
+  &quot;allowedPairs&quot;: [
+    {
+      &quot;sourceAsset&quot;: &quot;USDT&quot;,
+      &quot;destinationCurrency&quot;: &quot;GHS&quot;
+    },
+    {
+      &quot;sourceAsset&quot;: &quot;BTC&quot;,
+      &quot;destinationCurrency&quot;: &quot;USDT&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;environment&quot;: &quot;production&quot;
+  }
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Sandbox source without auth
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+  &quot;sourceCode&quot;: &quot;SANDBOX_QUOTES&quot;,
+  &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+  &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+  &quot;isDefault&quot;: true,
+  &quot;timeoutMs&quot;: 10000,
+  &quot;ttlSeconds&quot;: 300,
+  &quot;authType&quot;: &quot;NONE&quot;,
+  &quot;authConfig&quot;: {},
+  &quot;headers&quot;: {
+    &quot;x-merchant-channel&quot;: &quot;DORONPAY&quot;
+  },
+  &quot;allowedPairs&quot;: [
+    {
+      &quot;sourceAsset&quot;: &quot;USDT&quot;,
+      &quot;destinationCurrency&quot;: &quot;GHS&quot;
+    },
+    {
+      &quot;sourceAsset&quot;: &quot;BTC&quot;,
+      &quot;destinationCurrency&quot;: &quot;USDT&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;environment&quot;: &quot;production&quot;
+  }
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -8666,11 +9380,21 @@
                     Example response &middot; 201
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant treasury source created successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Merchant treasury source created successfully&quot;,
+  &quot;data&quot;: {
+    &quot;_id&quot;: &quot;686000000000000000000001&quot;,
+    &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+    &quot;sourceCode&quot;: &quot;ACME_QUOTES&quot;,
+    &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+    &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;isDefault&quot;: true,
+    &quot;createdAt&quot;: &quot;2026-07-02T09:55:00.000Z&quot;
+  },
+  &quot;requestId&quot;: &quot;mts_1782986100000_ab12cd3&quot;
 }</code></pre>
                   </div>
                 </div>
@@ -8712,6 +9436,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8719,6 +9444,9 @@
                         <td><code>sourceId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td>
+                          MongoDB ObjectId of the merchant treasury source.
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -8740,16 +9468,27 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant treasury source returned successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Merchant treasury source created successfully&quot;,
+  &quot;data&quot;: {
+    &quot;_id&quot;: &quot;686000000000000000000001&quot;,
+    &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+    &quot;sourceCode&quot;: &quot;ACME_QUOTES&quot;,
+    &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+    &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;isDefault&quot;: true,
+    &quot;createdAt&quot;: &quot;2026-07-02T09:55:00.000Z&quot;
+  },
+  &quot;requestId&quot;: &quot;mts_1782986100000_ab12cd3&quot;
 }</code></pre>
                   </div>
                 </div>
@@ -8794,6 +9533,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8801,6 +9541,10 @@
                         <td><code>sourceId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td>
+                          MongoDB ObjectId of the merchant treasury source to
+                          update.
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -8821,7 +9565,49 @@
                     <pre><code>curl -X PUT &#x27;https://doronpay.com/api/treasury/merchant-treasury-sources/{sourceId}&#x27; \
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{}&#x27;</code></pre>
+  -d &#x27;{&quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/v2/treasury/quote&quot;, &quot;authConfig&quot;: {&quot;hmacSecret&quot;: &quot;new_shared_secret&quot;}, &quot;timeoutMs&quot;: 12000}&#x27;</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Rotate URL and HMAC secret
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/v2/treasury/quote&quot;,
+  &quot;authConfig&quot;: {
+    &quot;hmacSecret&quot;: &quot;new_shared_secret&quot;
+  },
+  &quot;timeoutMs&quot;: 12000
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Make source default
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;isDefault&quot;: true
+}</code></pre>
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel__label">
+                    Request payload &middot; Update allowed pairs
+                  </div>
+                  <div class="code-panel__box">
+                    <div class="code-panel__title">application/json</div>
+                    <pre><code>{
+  &quot;allowedPairs&quot;: [
+    {
+      &quot;sourceAsset&quot;: &quot;USDT&quot;,
+      &quot;destinationCurrency&quot;: &quot;GHS&quot;
+    }
+  ]
+}</code></pre>
                   </div>
                 </div>
                 <div class="code-panel">
@@ -8829,11 +9615,21 @@
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant treasury source updated successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Merchant treasury source updated successfully&quot;,
+  &quot;data&quot;: {
+    &quot;_id&quot;: &quot;686000000000000000000001&quot;,
+    &quot;merchantId&quot;: &quot;681111111111111111111111&quot;,
+    &quot;sourceCode&quot;: &quot;ACME_QUOTES&quot;,
+    &quot;name&quot;: &quot;Acme Merchant Treasury Quote Engine&quot;,
+    &quot;quoteUrl&quot;: &quot;https://merchant.example.com/api/treasury/quote&quot;,
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;isDefault&quot;: true,
+    &quot;createdAt&quot;: &quot;2026-07-02T09:55:00.000Z&quot;
+  },
+  &quot;requestId&quot;: &quot;mts_1782986100000_ab12cd3&quot;
 }</code></pre>
                   </div>
                 </div>
@@ -8878,6 +9674,7 @@
                         <th>Name</th>
                         <th>In</th>
                         <th>Required</th>
+                        <th>Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -8885,6 +9682,10 @@
                         <td><code>sourceId</code></td>
                         <td>path</td>
                         <td>Yes</td>
+                        <td>
+                          MongoDB ObjectId of the merchant treasury source to
+                          disable.
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -8906,16 +9707,21 @@
   -H &#x27;Authorization: Bearer &lt;access_token&gt;&#x27;</code></pre>
                   </div>
                 </div>
+
                 <div class="code-panel">
                   <div class="code-panel__label">
                     Example response &middot; 200
                   </div>
                   <div class="code-panel__box">
-                    <div class="code-panel__title">JSON</div>
+                    <div class="code-panel__title">application/json</div>
                     <pre><code>{
   &quot;success&quot;: true,
-  &quot;message&quot;: &quot;Merchant treasury source disabled successfully.&quot;,
-  &quot;data&quot;: {}
+  &quot;message&quot;: &quot;Merchant treasury source disabled successfully&quot;,
+  &quot;data&quot;: {
+    &quot;_id&quot;: &quot;686000000000000000000001&quot;,
+    &quot;status&quot;: &quot;DISABLED&quot;
+  },
+  &quot;requestId&quot;: &quot;mts_1782986100000_ab12cd3&quot;
 }</code></pre>
                   </div>
                 </div>
