@@ -17,175 +17,130 @@
       </div>
       <nav class="topbar__nav">
         <a class="is-active" href="#overview">Reference</a>
-        <a href="#base-urls">Guides</a>
-        <a href="#merchant-api-authentication">Authentication</a>
+        <a href="#base-urls">Base URLs</a>
+        <a href="#merchant-api-authentication">Auth</a>
       </nav>
       <div class="topbar__search">
-        Search endpoints&hellip;<kbd>&#8984;K</kbd>
+        Grouped API reference<kbd>HTML</kbd>
       </div>
       <div class="topbar__version">v2.0.0</div>
     </div>
     <div class="shell">
-      <aside class="nav">
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-api-authentication"
-            ><span>Merchant API Authentication</span
-            ><span class="nav__count">1</span></a
-          >
+      <aside class="nav" aria-label="API documentation navigation">
+        <div class="nav__intro">
+          <span class="nav__eyebrow">Reference</span>
+          <strong>DoronPay APIs</strong>
+          <p>Browse by product area instead of scrolling through every API section.</p>
         </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#custody"
-            ><span>Custody</span><span class="nav__count">4</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#custody-deposits"
-            ><span>Custody Deposits</span><span class="nav__count">4</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#custody-withdrawals"
-            ><span>Custody Withdrawals</span
-            ><span class="nav__count">6</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#trading"
-            ><span>Trading</span><span class="nav__count">5</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#trading-rates"
-            ><span>Trading Rates</span><span class="nav__count">2</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#credit-v2"
-            ><span>Credit V2</span><span class="nav__count">1</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#debit-v2"
-            ><span>Debit V2</span><span class="nav__count">1</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#transfer-v2"
-            ><span>Transfer V2</span><span class="nav__count">1</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#wallet-utilities"
-            ><span>Wallet Utilities</span><span class="nav__count">3</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#checkout-enquiry"
-            ><span>Checkout &amp; Enquiry</span
-            ><span class="nav__count">2</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#transactions"
-            ><span>Transactions</span><span class="nav__count">7</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-apps"
-            ><span>Merchant Apps</span><span class="nav__count">7</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#crypto-remittance"
-            ><span>Crypto Remittance</span><span class="nav__count">7</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#crypto-remittance-admin"
-            ><span>Crypto Remittance Admin</span
-            ><span class="nav__count">6</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#payout-approval-rules"
-            ><span>Payout Approval Rules</span
-            ><span class="nav__count">6</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#crypto-remittance-quotes"
-            ><span>Crypto Remittance Quotes</span
-            ><span class="nav__count">5</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#deposit-intents"
-            ><span>Deposit Intents</span><span class="nav__count">5</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#custody-transfers"
-            ><span>Custody Transfers</span><span class="nav__count">2</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#ramp"
-            ><span>Ramp</span><span class="nav__count">7</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-api"
-            ><span>Merchant API</span><span class="nav__count">1</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-profile"
-            ><span>Merchant Profile</span><span class="nav__count">2</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-users-roles"
-            ><span>Merchant Users &amp; Roles</span
-            ><span class="nav__count">5</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-api-apps"
-            ><span>Merchant API Apps</span><span class="nav__count">4</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-reports"
-            ><span>Merchant Reports</span><span class="nav__count">1</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-trading"
-            ><span>Merchant Trading</span><span class="nav__count">8</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-ramp"
-            ><span>Merchant Ramp</span><span class="nav__count">2</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-custody"
-            ><span>Merchant Custody</span><span class="nav__count">10</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-platform-accounts"
-            ><span>Merchant Platform Accounts</span
-            ><span class="nav__count">4</span></a
-          >
-        </div>
-        <div class="nav__group">
-          <a class="nav__link" href="#merchant-treasury-sources"
-            ><span>Merchant Treasury Sources</span
-            ><span class="nav__count">5</span></a
-          >
-        </div>
+        <details class="nav__menu" open>
+          <summary>
+            <span>
+              <strong>Getting Started</strong>
+              <small>Start here</small>
+            </span>
+            <em>1</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#overview"><span>Overview</span></a>
+            <a class="nav__sublink" href="#base-urls"><span>Production base URLs</span></a>
+            <a class="nav__sublink" href="#merchant-api-authentication"><span>Authentication</span><span class="nav__subcount">1</span></a>
+          </div>
+        </details>
+        <details class="nav__menu" open>
+          <summary>
+            <span>
+              <strong>Custody API</strong>
+              <small>Wallets, deposits, withdrawals</small>
+            </span>
+            <em>19</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#custody"><span>Custody</span><span class="nav__subcount">4</span></a>
+            <a class="nav__sublink" href="#custody-deposits"><span>Deposits</span><span class="nav__subcount">4</span></a>
+            <a class="nav__sublink" href="#custody-withdrawals"><span>Withdrawals</span><span class="nav__subcount">6</span></a>
+            <a class="nav__sublink" href="#custody-transfers"><span>Transfers</span><span class="nav__subcount">2</span></a>
+            <a class="nav__sublink" href="#wallet-utilities"><span>Wallet Utilities</span><span class="nav__subcount">3</span></a>
+          </div>
+        </details>
+        <details class="nav__menu" open>
+          <summary>
+            <span>
+              <strong>Trading &amp; Ramp API</strong>
+              <small>Quotes, rates, on/off-ramp</small>
+            </span>
+            <em>14</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#trading"><span>Trading</span><span class="nav__subcount">5</span></a>
+            <a class="nav__sublink" href="#trading-rates"><span>Rates</span><span class="nav__subcount">2</span></a>
+            <a class="nav__sublink" href="#ramp"><span>Customer Ramp</span><span class="nav__subcount">7</span></a>
+          </div>
+        </details>
+        <details class="nav__menu">
+          <summary>
+            <span>
+              <strong>Payments API</strong>
+              <small>Core payment operations</small>
+            </span>
+            <em>19</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#credit-v2"><span>Credit V2</span><span class="nav__subcount">1</span></a>
+            <a class="nav__sublink" href="#debit-v2"><span>Debit V2</span><span class="nav__subcount">1</span></a>
+            <a class="nav__sublink" href="#transfer-v2"><span>Transfer V2</span><span class="nav__subcount">1</span></a>
+            <a class="nav__sublink" href="#checkout-enquiry"><span>Checkout &amp; Enquiry</span><span class="nav__subcount">2</span></a>
+            <a class="nav__sublink" href="#transactions"><span>Transactions</span><span class="nav__subcount">7</span></a>
+            <a class="nav__sublink" href="#merchant-apps"><span>Merchant Apps</span><span class="nav__subcount">7</span></a>
+          </div>
+        </details>
+        <details class="nav__menu">
+          <summary>
+            <span>
+              <strong>Crypto Remittance API</strong>
+              <small>Remittance, quotes, admin</small>
+            </span>
+            <em>29</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#crypto-remittance"><span>Remittance</span><span class="nav__subcount">7</span></a>
+            <a class="nav__sublink" href="#crypto-remittance-quotes"><span>Quotes</span><span class="nav__subcount">5</span></a>
+            <a class="nav__sublink" href="#crypto-remittance-admin"><span>Admin</span><span class="nav__subcount">6</span></a>
+            <a class="nav__sublink" href="#payout-approval-rules"><span>Payout Approval Rules</span><span class="nav__subcount">6</span></a>
+            <a class="nav__sublink" href="#deposit-intents"><span>Deposit Intents</span><span class="nav__subcount">5</span></a>
+          </div>
+        </details>
+        <details class="nav__menu">
+          <summary>
+            <span>
+              <strong>Merchant Console API</strong>
+              <small>Merchant self-service endpoints</small>
+            </span>
+            <em>37</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#merchant-api"><span>Overview</span><span class="nav__subcount">1</span></a>
+            <a class="nav__sublink" href="#merchant-profile"><span>Profile</span><span class="nav__subcount">2</span></a>
+            <a class="nav__sublink" href="#merchant-users-roles"><span>Users &amp; Roles</span><span class="nav__subcount">5</span></a>
+            <a class="nav__sublink" href="#merchant-api-apps"><span>API Apps</span><span class="nav__subcount">4</span></a>
+            <a class="nav__sublink" href="#merchant-reports"><span>Reports</span><span class="nav__subcount">1</span></a>
+            <a class="nav__sublink" href="#merchant-trading"><span>Trading</span><span class="nav__subcount">8</span></a>
+            <a class="nav__sublink" href="#merchant-ramp"><span>Ramp</span><span class="nav__subcount">2</span></a>
+            <a class="nav__sublink" href="#merchant-custody"><span>Custody</span><span class="nav__subcount">10</span></a>
+            <a class="nav__sublink" href="#merchant-platform-accounts"><span>Platform Accounts</span><span class="nav__subcount">4</span></a>
+          </div>
+        </details>
+        <details class="nav__menu">
+          <summary>
+            <span>
+              <strong>Treasury API</strong>
+              <small>Funding sources</small>
+            </span>
+            <em>5</em>
+          </summary>
+          <div class="nav__submenu">
+            <a class="nav__sublink" href="#merchant-treasury-sources"><span>Merchant Treasury Sources</span><span class="nav__subcount">5</span></a>
+          </div>
+        </details>
       </aside>
       <main class="main">
         <header class="page-hero" id="overview">
@@ -243,6 +198,21 @@
               <span>Treasury API base</span
               ><code>https://doronpay.com/api/treasury</code>
             </div>
+          </div>
+        </section>
+
+        <section class="card product-map" id="api-groups">
+          <div class="product-map__head">
+            <span class="eyebrow">Grouped navigation</span>
+            <h2>API groups</h2>
+            <p>Use the sidebar sub-menus to move between related endpoints without scanning a long flat list.</p>
+          </div>
+          <div class="product-map__grid">
+            <a href="#custody"><strong>Custody API</strong><span>Wallets, deposits, withdrawals, and transfers</span></a>
+            <a href="#trading"><strong>Trading &amp; Ramp API</strong><span>Quotes, rates, customer ramp, and execution</span></a>
+            <a href="#crypto-remittance"><strong>Crypto Remittance API</strong><span>Remittance, quotes, admin, deposit intents, and approval rules</span></a>
+            <a href="#merchant-api"><strong>Merchant Console API</strong><span>Merchant profile, users, apps, reports, trading, ramp, and custody</span></a>
+            <a href="#merchant-treasury-sources"><strong>Treasury API</strong><span>Merchant treasury funding sources</span></a>
           </div>
         </section>
 
