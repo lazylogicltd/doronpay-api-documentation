@@ -41,6 +41,7 @@
 <div class="nav__submenu">
 <a class="nav__sublink" href="#overview"><span>Overview</span></a>
 <a class="nav__sublink" href="#base-urls"><span>Production base URLs</span></a>
+<a class="nav__sublink" href="#fees"><span>Fees</span></a>
 <a class="nav__sublink" href="#merchant-api-authentication"><span>Authentication</span><span class="nav__subcount">1</span></a>
 </div>
 </details>
@@ -187,6 +188,57 @@
 <span>Treasury API base</span><code>https://doronpay.com/api/treasury</code>
 </div>
 </div>
+</section>
+<section class="card base-urls" id="fees">
+<h2>Fees</h2>
+<p>Credit, debit and transaction status responses, and their callbacks, include a <code>fees</code> object with what DoronPay charged. Remittance responses and callbacks include <code>gatewayFees</code>, with the same object for the <code>collection</code> and <code>payout</code> legs. The figures below are examples.</p>
+<ul>
+<li><code>serviceFee</code>: DoronPay's fee.</li>
+<li><code>networkFee</code>: the estimated blockchain cost of a crypto payout, with no markup. It is 0 on collections and on cash payouts.</li>
+<li><code>totalFee</code> and <code>currency</code>: both fees added up, in the currency of the wallet that paid.</li>
+<li><code>paidBy</code>: <code>MERCHANT</code>, or <code>CUSTOMER</code> when your account is set for customers to pay the collection fee. Payout fees are always paid by the merchant.</li>
+<li><code>nativeNetworkFee</code>: the same network fee in the chain's own coin. Crypto payouts only.</li>
+<li><code>amountDebited</code>: payouts only. The payout amount plus all fees, taken from your wallet.</li>
+<li><code>customerPays</code> and <code>amountCredited</code>: collections only. What the customer pays, and what your wallet receives.</li>
+</ul>
+<p>The recipient of a payout always gets the full amount, so keep enough in your wallet for the amount and the fees. If a payout fails, the refund returns the amount and both fees.</p>
+<p><strong>Remittance:</strong> <code>gatewayFees</code> is what DoronPay charges. <code>fees</code> repeats the <code>platformFee</code>, <code>networkFee</code> and <code>payoutFee</code> you sent, which are kept for your records only. Ask the customer to send <code>source.amountToSend</code>, which includes our fee when customers pay it. Your <code>conversionRate</code> is used as you send it, but one more than 20% away from the market is refused.</p>
+<div class="code-panel"><div class="code-panel__label">USDT payout of 100 · example response</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
+  "success": true,
+  "code": "01",
+  "message": "Transaction queued for processing",
+  "transactionId": "1561492216568730",
+  "externalTransactionId": "credit-usdt-001",
+  "status": "QUEUED",
+  "fees": {
+    "serviceFee": 1,
+    "networkFee": 1.5,
+    "totalFee": 2.5,
+    "currency": "USDT",
+    "paidBy": "MERCHANT",
+    "nativeNetworkFee": { "amount": 5, "asset": "TRX" },
+    "amountDebited": 102.5
+  }
+}</code></pre></div></div>
+<div class="code-panel"><div class="code-panel__label">USDT collection of 100 · the fees object</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>"fees": {
+  "serviceFee": 1,
+  "networkFee": 0,
+  "totalFee": 1,
+  "currency": "USDT",
+  "paidBy": "MERCHANT",
+  "customerPays": 100,
+  "amountCredited": 99
+}</code></pre></div></div>
+<div class="code-panel"><div class="code-panel__label">100 USDT to GHS remittance · the gatewayFees object</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>"gatewayFees": {
+  "collection": {
+    "serviceFee": 1, "networkFee": 0, "totalFee": 1, "currency": "USDT",
+    "paidBy": "MERCHANT", "customerPays": 100, "amountCredited": 99
+  },
+  "payout": {
+    "serviceFee": 25, "networkFee": 0, "totalFee": 25, "currency": "GHS",
+    "paidBy": "MERCHANT", "amountDebited": 1275
+  }
+}</code></pre></div></div>
 </section>
 <section class="card product-map" id="api-groups">
 <div class="product-map__head">
@@ -1644,8 +1696,20 @@
   }
 }</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Example response · 200</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
   "success": true,
-  "message": "Transaction created successfully",
-  "data": {}
+  "code": "01",
+  "message": "Transaction queued for processing",
+  "transactionId": "1561492216568730",
+  "externalTransactionId": "credit-usdt-001",
+  "status": "QUEUED",
+  "fees": {
+    "serviceFee": 1,
+    "networkFee": 1.5,
+    "totalFee": 2.5,
+    "currency": "USDT",
+    "paidBy": "MERCHANT",
+    "nativeNetworkFee": { "amount": 5, "asset": "TRX" },
+    "amountDebited": 102.5
+  }
 }</code></pre></div></div></div>
 </div>
 </article>
