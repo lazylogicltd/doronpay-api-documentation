@@ -98,14 +98,13 @@
 <strong>Crypto Remittance API</strong>
 <small>Remittance, quotes, admin</small>
 </span>
-<em>29</em>
+<em>24</em>
 </summary>
 <div class="nav__submenu">
 <a class="nav__sublink" href="#crypto-remittance"><span>Remittance</span><span class="nav__subcount">7</span></a>
 <a class="nav__sublink" href="#crypto-remittance-quotes"><span>Quotes</span><span class="nav__subcount">5</span></a>
 <a class="nav__sublink" href="#crypto-remittance-admin"><span>Admin</span><span class="nav__subcount">6</span></a>
 <a class="nav__sublink" href="#payout-approval-rules"><span>Payout Approval Rules</span><span class="nav__subcount">6</span></a>
-<a class="nav__sublink" href="#deposit-intents"><span>Deposit Intents</span><span class="nav__subcount">5</span></a>
 </div>
 </details>
 <details class="nav__menu">
@@ -250,7 +249,7 @@
 <div class="product-map__grid">
 <a href="#custody"><strong>Custody API</strong><span>Wallets, deposits, withdrawals, and transfers</span></a>
 <a href="#trading"><strong>Trading &amp; Ramp API</strong><span>Quotes, rates, customer ramp, and execution</span></a>
-<a href="#crypto-remittance"><strong>Crypto Remittance API</strong><span>Remittance, quotes, admin, deposit intents, and approval rules</span></a>
+<a href="#crypto-remittance"><strong>Crypto Remittance API</strong><span>Remittance, quotes, admin, and approval rules</span></a>
 <a href="#merchant-api"><strong>Merchant Console API</strong><span>Merchant profile, users, apps, reports, trading, ramp, and custody</span></a>
 <a href="#merchant-treasury-sources"><strong>Treasury API</strong><span>Merchant treasury funding sources</span></a>
 </div>
@@ -792,7 +791,7 @@
 <p class="op-id">
                   Operation ID <code>creditCustodyDeposit</code> · Base
                   URL <code>https://doronpay.com/api/hub</code>
-</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>POST</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required Restricted / admin use</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/custody/deposits/credit</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Credit custody deposit. Internal/system endpoint for crediting confirmed deposits. Normally called from admin dashboards or reconciliation jobs.</p><p><strong>When to use:</strong> Use this to register, initiate, credit, or retire a deposit workflow depending on the route.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">Body fields are derived from the request payload examples and route validation rules. Conditional fields depend on the selected rail, source type, destination type, or operation mode.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>assetWalletId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-required">Required</span></td><td>Custody asset wallet ObjectId/reference to debit or credit.</td></tr><tr><td><code>amount</code></td><td><span class="field-scope">body</span></td><td>integer</td><td><span class="required-chip is-required">Required</span></td><td>Positive numeric amount. Fiat examples use up to 2 decimals; crypto precision depends on asset/network.</td></tr><tr><td><code>depositIntentId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>depositEventId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>idempotencyKey</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Unique key used to prevent duplicate processing on retries.</td></tr><tr><td><code>metadata</code></td><td><span class="field-scope">body</span></td><td>object</td><td><span class="required-chip is-optional">Optional</span></td><td>Free-form JSON object for merchant/internal reconciliation context. Object containing nested fields shown below.</td></tr><tr><td><code>metadata.creditedBy</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>metadata.network</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Blockchain or fiat network. Examples include BTC, TRC20, BEP20, ERC20, SOLANA, POLYGON, FIAT. Allowed values: BTC | TRC20 | BEP20 | ERC20 | SOLANA | POLYGON | FIAT.</td></tr><tr><td><code>metadata.asset</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Asset code such as BTC, USDT, USDC, GHS, or NGN. Allowed values: BTC | USDT | USDC | GHS | NGN, depending on endpoint..</td></tr><tr><td><code>metadata.txHash</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Blockchain transaction hash after funds are sent on-chain.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Send a JSON body matching the field schema. Required and conditional fields are validated before the handler runs.</div></div></div>
+</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>POST</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required Restricted / admin use</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/custody/deposits/credit</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Credit custody deposit. Internal/system endpoint for crediting confirmed deposits. Normally called from admin dashboards or reconciliation jobs.</p><p><strong>When to use:</strong> Use this to register, initiate, credit, or retire a deposit workflow depending on the route.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">Body fields are derived from the request payload examples and route validation rules. Conditional fields depend on the selected rail, source type, destination type, or operation mode.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>assetWalletId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-required">Required</span></td><td>Custody asset wallet ObjectId/reference to debit or credit.</td></tr><tr><td><code>amount</code></td><td><span class="field-scope">body</span></td><td>integer</td><td><span class="required-chip is-required">Required</span></td><td>Positive numeric amount. Fiat examples use up to 2 decimals; crypto precision depends on asset/network.</td></tr><tr><td><code>depositEventId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>idempotencyKey</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Unique key used to prevent duplicate processing on retries.</td></tr><tr><td><code>metadata</code></td><td><span class="field-scope">body</span></td><td>object</td><td><span class="required-chip is-optional">Optional</span></td><td>Free-form JSON object for merchant/internal reconciliation context. Object containing nested fields shown below.</td></tr><tr><td><code>metadata.creditedBy</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>metadata.network</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Blockchain or fiat network. Examples include BTC, TRC20, BEP20, ERC20, SOLANA, POLYGON, FIAT. Allowed values: BTC | TRC20 | BEP20 | ERC20 | SOLANA | POLYGON | FIAT.</td></tr><tr><td><code>metadata.asset</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Asset code such as BTC, USDT, USDC, GHS, or NGN. Allowed values: BTC | USDT | USDC | GHS | NGN, depending on endpoint..</td></tr><tr><td><code>metadata.txHash</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Blockchain transaction hash after funds are sent on-chain.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Send a JSON body matching the field schema. Required and conditional fields are validated before the handler runs.</div></div></div>
 <div class="subhead">Responses</div>
 <div class="responses-mini">
 <span class="status-chip ok">200</span>
@@ -803,14 +802,13 @@
 <div class="endpoint__code"><div class="code-panel"><div class="code-panel__label">Request</div><div class="code-panel__box"><div class="code-panel__title">cURL</div><pre><code>curl -X POST 'https://doronpay.com/api/hub/custody/deposits/credit' \
   -H 'Authorization: Bearer &lt;access_token&gt;' \
   -H 'Content-Type: application/json' \
-  -d '{"assetWalletId": "688888888888888888888888", "amount": 25, "depositIntentId": "685555555555555555555555", "depositEventId": "684444444444444444444444", "idempotencyKey": "credit-deposit-001", "metadata": {"creditedBy": "chain-monitor", "network": "TRC20", "asset": "USDT", "txHash": "9f2a6c7d8e9b0a1c2d3e4f5a6b7c8d9e"}}'</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · Credit confirmed deposit</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
+  -d '{"assetWalletId": "688888888888888888888888", "amount": 25, "depositEventId": "684444444444444444444444", "idempotencyKey": "credit-deposit-001", "metadata": {"creditedBy": "deposit-monitor", "network": "TRC20", "asset": "USDT", "txHash": "9f2a6c7d8e9b0a1c2d3e4f5a6b7c8d9e"}}'</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · Credit confirmed deposit</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
   "assetWalletId": "688888888888888888888888",
   "amount": 25,
-  "depositIntentId": "685555555555555555555555",
   "depositEventId": "684444444444444444444444",
   "idempotencyKey": "credit-deposit-001",
   "metadata": {
-    "creditedBy": "chain-monitor",
+    "creditedBy": "deposit-monitor",
     "network": "TRC20",
     "asset": "USDT",
     "txHash": "9f2a6c7d8e9b0a1c2d3e4f5a6b7c8d9e"
@@ -4388,318 +4386,6 @@
 </div>
 </div>
 </div>
-</div>
-</article>
-</section>
-<section class="api-section" id="deposit-intents">
-<div class="api-section__head">
-<h2>Deposit Intents</h2>
-<p>
-              Long-lived monitored deposit instructions and lookup flows for
-              deposits tied to addresses or external references.
-            </p>
-</div>
-<article class="endpoint" id="deposit-intents-post-deposit-intents">
-<div class="endpoint__head">
-<div class="endpoint__title">
-<span class="method post">POST</span>
-<span class="endpoint__path">/deposit-intents</span>
-</div>
-<div class="endpoint__badges">
-<span class="badge">Bearer token required</span>
-</div>
-</div>
-<div class="endpoint__body">
-<div class="endpoint__main">
-<p class="endpoint__summary">Create or reuse deposit intent</p>
-<p class="endpoint__desc">
-                  Create or reuse deposit intent. Creates or returns a
-                  long-lived deposit intent with a permanent address.
-                </p>
-<p class="op-id">
-                  Operation ID <code>createOrReuseDepositIntent</code> ·
-                  Base URL <code>https://doronpay.com/api/hub</code>
-</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>POST</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/deposit-intents</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Create or reuse deposit intent. Creates or returns a long-lived deposit intent with a permanent address.</p><p><strong>When to use:</strong> Use this to register, initiate, credit, or retire a deposit workflow depending on the route.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">Body fields are derived from the request payload examples and route validation rules. Conditional fields depend on the selected rail, source type, destination type, or operation mode.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>merchantId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-required">Required</span></td><td>24-character Mongo ObjectId identifying the merchant.</td></tr><tr><td><code>referenceId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-required">Required</span></td><td>Merchant reference for identifying/reusing a deposit intent.</td></tr><tr><td><code>asset</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Asset code such as BTC, USDT, USDC, GHS, or NGN. Allowed values: BTC | USDT | USDC | GHS | NGN, depending on endpoint..</td></tr><tr><td><code>network</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Blockchain or fiat network. Examples include BTC, TRC20, BEP20, ERC20, SOLANA, POLYGON, FIAT. Allowed values: BTC | TRC20 | BEP20 | ERC20 | SOLANA | POLYGON | FIAT.</td></tr><tr><td><code>minConfirmations</code></td><td><span class="field-scope">body</span></td><td>integer</td><td><span class="required-chip is-optional">Optional</span></td><td>Minimum network confirmations before the deposit is considered final.</td></tr><tr><td><code>callbackUrl</code></td><td><span class="field-scope">body</span></td><td>url</td><td><span class="required-chip is-optional">Optional</span></td><td>Merchant webhook URL called when the transaction state changes.</td></tr><tr><td><code>meta</code></td><td><span class="field-scope">body</span></td><td>object</td><td><span class="required-chip is-optional">Optional</span></td><td>Object containing nested fields shown below.</td></tr><tr><td><code>meta.invoiceNo</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>meta.customerId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr><tr><td><code>meta.orderId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Only supported asset/network combinations should be used, for example BTC/BTC, USDT/TRC20, USDT/BEP20, USDT/SOLANA, and USDC/POLYGON.</div></div></div>
-<div class="subhead">Responses</div>
-<div class="responses-mini">
-<span class="status-chip ok">200</span>
-<span class="status-chip err">400</span>
-<span class="status-chip err">401</span>
-</div>
-</div>
-<div class="endpoint__code"><div class="code-panel"><div class="code-panel__label">Request</div><div class="code-panel__box"><div class="code-panel__title">cURL</div><pre><code>curl -X POST 'https://doronpay.com/api/hub/deposit-intents' \
-  -H 'Authorization: Bearer &lt;access_token&gt;' \
-  -H 'Content-Type: application/json' \
-  -d '{"merchantId": "681111111111111111111111", "referenceId": "invoice-10001", "asset": "USDT", "network": "TRC20", "minConfirmations": 20, "callbackUrl": "https://merchant.example.com/webhooks/deposit-intents", "meta": {"invoiceNo": "INV-10001", "customerId": "customer_001"}}'</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · USDT TRC20 deposit intent</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "merchantId": "681111111111111111111111",
-  "referenceId": "invoice-10001",
-  "asset": "USDT",
-  "network": "TRC20",
-  "minConfirmations": 20,
-  "callbackUrl": "https://merchant.example.com/webhooks/deposit-intents",
-  "meta": {
-    "invoiceNo": "INV-10001",
-    "customerId": "customer_001"
-  }
-}</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · BTC deposit intent</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "merchantId": "681111111111111111111111",
-  "referenceId": "btc-order-10001",
-  "asset": "BTC",
-  "network": "BTC",
-  "minConfirmations": 6,
-  "callbackUrl": "https://merchant.example.com/webhooks/deposit-intents",
-  "meta": {
-    "orderId": "ORDER-BTC-10001"
-  }
-}</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · USDC Polygon deposit intent</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "merchantId": "681111111111111111111111",
-  "referenceId": "usdc-order-10001",
-  "asset": "USDC",
-  "network": "POLYGON",
-  "minConfirmations": 128,
-  "callbackUrl": "https://merchant.example.com/webhooks/deposit-intents",
-  "meta": {
-    "orderId": "ORDER-USDC-10001"
-  }
-}</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Example response · 200</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "success": true,
-  "message": "Deposit intent created or reused",
-  "data": {}
-}</code></pre></div></div></div>
-</div>
-</article>
-<article class="endpoint" id="deposit-intents-post-deposit-intents-internal-external-address">
-<div class="endpoint__head">
-<div class="endpoint__title">
-<span class="method post">POST</span>
-<span class="endpoint__path">/deposit-intents/internal/external-address</span>
-</div>
-<div class="endpoint__badges">
-<span class="badge">Bearer token required</span><span class="badge restricted">Restricted / admin use</span>
-</div>
-</div>
-<div class="endpoint__body">
-<div class="endpoint__main">
-<p class="endpoint__summary">
-                  Create or reuse external-address deposit monitor
-                </p>
-<p class="endpoint__desc">
-                  Create or reuse external-address deposit monitor. Creates or
-                  reuses one deposit monitor intent for an externally-owned
-                  address.
-                </p>
-<p class="op-id">
-                  Operation ID
-                  <code>createOrReuseExternalAddressDepositIntent</code>
-                  · Base URL <code>https://doronpay.com/api/hub</code>
-</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>POST</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required Restricted / admin use</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/deposit-intents/internal/external-address</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Create or reuse external-address deposit monitor. Creates or reuses one deposit monitor intent for an externally-owned address.</p><p><strong>When to use:</strong> Use this to register, initiate, credit, or retire a deposit workflow depending on the route.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">Body fields are derived from the request payload examples and route validation rules. Conditional fields depend on the selected rail, source type, destination type, or operation mode.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>merchantId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-optional">Optional</span></td><td>24-character Mongo ObjectId identifying the merchant.</td></tr><tr><td><code>referenceId</code></td><td><span class="field-scope">body</span></td><td>string/ObjectId</td><td><span class="required-chip is-required">Required</span></td><td>Merchant reference for identifying/reusing a deposit intent.</td></tr><tr><td><code>asset</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Asset code such as BTC, USDT, USDC, GHS, or NGN. Allowed values: BTC | USDT | USDC | GHS | NGN, depending on endpoint..</td></tr><tr><td><code>network</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Blockchain or fiat network. Examples include BTC, TRC20, BEP20, ERC20, SOLANA, POLYGON, FIAT. Allowed values: BTC | TRC20 | BEP20 | ERC20 | SOLANA | POLYGON | FIAT.</td></tr><tr><td><code>address</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Blockchain address validated against the selected crypto network.</td></tr><tr><td><code>minConfirmations</code></td><td><span class="field-scope">body</span></td><td>integer</td><td><span class="required-chip is-required">Required</span></td><td>Minimum network confirmations before the deposit is considered final.</td></tr><tr><td><code>callbackUrl</code></td><td><span class="field-scope">body</span></td><td>url</td><td><span class="required-chip is-optional">Optional</span></td><td>Merchant webhook URL called when the transaction state changes.</td></tr><tr><td><code>meta</code></td><td><span class="field-scope">body</span></td><td>object</td><td><span class="required-chip is-required">Required</span></td><td>Object containing nested fields shown below.</td></tr><tr><td><code>meta.walletOwner</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Request field used by this operation.</td></tr><tr><td><code>meta.purpose</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Request field used by this operation.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Send a JSON body matching the field schema. Required and conditional fields are validated before the handler runs.</div></div></div>
-<div class="subhead">Responses</div>
-<div class="responses-mini">
-<span class="status-chip ok">200</span>
-<span class="status-chip err">400</span>
-<span class="status-chip err">401</span>
-</div>
-</div>
-<div class="endpoint__code"><div class="code-panel"><div class="code-panel__label">Request</div><div class="code-panel__box"><div class="code-panel__title">cURL</div><pre><code>curl -X POST 'https://doronpay.com/api/hub/deposit-intents/internal/external-address' \
-  -H 'Authorization: Bearer &lt;access_token&gt;' \
-  -H 'Content-Type: application/json' \
-  -d '{"merchantId": "681111111111111111111111", "referenceId": "external-wallet-10001", "asset": "USDT", "network": "TRC20", "address": "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE", "minConfirmations": 20, "callbackUrl": "https://merchant.example.com/webhooks/deposit-intents", "meta": {"walletOwner": "customer_001", "purpose": "external-address-monitor"}}'</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · External address monitor</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "merchantId": "681111111111111111111111",
-  "referenceId": "external-wallet-10001",
-  "asset": "USDT",
-  "network": "TRC20",
-  "address": "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
-  "minConfirmations": 20,
-  "callbackUrl": "https://merchant.example.com/webhooks/deposit-intents",
-  "meta": {
-    "walletOwner": "customer_001",
-    "purpose": "external-address-monitor"
-  }
-}</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Example response · 200</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "success": true,
-  "message": "External-address monitor intent created or reused",
-  "data": {}
-}</code></pre></div></div></div>
-</div>
-</article>
-<article class="endpoint" id="deposit-intents-get-deposit-intents-intentCode">
-<div class="endpoint__head">
-<div class="endpoint__title">
-<span class="method get">GET</span>
-<span class="endpoint__path">/deposit-intents/{intentCode}</span>
-</div>
-<div class="endpoint__badges">
-<span class="badge">Bearer token required</span>
-</div>
-</div>
-<div class="endpoint__body">
-<div class="endpoint__main">
-<p class="endpoint__summary">
-                  Get deposit intent by intentCode
-                </p>
-<p class="endpoint__desc">Get deposit intent by intentCode.</p>
-<p class="op-id">
-                  Operation ID <code>getDepositIntentByCode</code> · Base
-                  URL <code>https://doronpay.com/api/hub</code>
-</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>GET</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/deposit-intents/{intentCode}</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Get deposit intent by intentCode.</p><p><strong>When to use:</strong> Use this to retrieve a resource or list records for reconciliation, dashboards, and back-office review.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">This route does not use a JSON body. Supply path and query parameters as shown below.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>intentCode</code></td><td><span class="field-scope">path</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Deposit intent code in the route path.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Use query parameters to filter the result set. Path parameters are required when present in the URL.</div></div></div>
-<div class="subhead">Responses</div>
-<div class="responses-mini">
-<span class="status-chip ok">200</span>
-<span class="status-chip err">400</span>
-<span class="status-chip err">401</span>
-<span class="status-chip err">404</span>
-</div>
-</div>
-<div class="endpoint__code">
-<div class="code-panel">
-<div class="code-panel__label">Request</div>
-<div class="code-panel__box">
-<div class="code-panel__title">cURL</div>
-<pre><code>curl -X GET 'https://doronpay.com/api/hub/deposit-intents/{intentCode}' \
-  -H 'Authorization: Bearer &lt;access_token&gt;'</code></pre>
-</div>
-</div>
-<div class="code-panel">
-<div class="code-panel__label">
-                    Example response · 200
-                  </div>
-<div class="code-panel__box">
-<div class="code-panel__title">application/json</div>
-<pre><code>{
-  "success": true,
-  "message": "Deposit intent",
-  "data": {}
-}</code></pre>
-</div>
-</div>
-</div>
-</div>
-</article>
-<article class="endpoint" id="deposit-intents-get-deposit-intents-intentCode-events">
-<div class="endpoint__head">
-<div class="endpoint__title">
-<span class="method get">GET</span>
-<span class="endpoint__path">/deposit-intents/{intentCode}/events</span>
-</div>
-<div class="endpoint__badges">
-<span class="badge">Bearer token required</span>
-</div>
-</div>
-<div class="endpoint__body">
-<div class="endpoint__main">
-<p class="endpoint__summary">
-                  Fetch deposit events for a deposit intent
-                </p>
-<p class="endpoint__desc">
-                  Fetch deposit events for a deposit intent.
-                </p>
-<p class="op-id">
-                  Operation ID <code>getDepositEventsByIntent</code> ·
-                  Base URL <code>https://doronpay.com/api/hub</code>
-</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>GET</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/deposit-intents/{intentCode}/events</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Fetch deposit events for a deposit intent.</p><p><strong>When to use:</strong> Use this to retrieve a resource or list records for reconciliation, dashboards, and back-office review.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">This route does not use a JSON body. Supply path and query parameters as shown below.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>intentCode</code></td><td><span class="field-scope">path</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Deposit intent code in the route path.</td></tr><tr><td><code>address</code></td><td><span class="field-scope">query</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Blockchain address validated against the selected crypto network.</td></tr><tr><td><code>status</code></td><td><span class="field-scope">query</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Status filter or target status depending on the operation. Allowed values: Endpoint-specific status enum..</td></tr><tr><td><code>limit</code></td><td><span class="field-scope">query</span></td><td>integer</td><td><span class="required-chip is-optional">Optional</span></td><td>Maximum records to return.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Use query parameters to filter the result set. Path parameters are required when present in the URL.</div></div></div>
-<div class="subhead">Parameters</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>In</th>
-<th>Required</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>address</code></td>
-<td>query</td>
-<td>No</td>
-<td></td>
-</tr>
-<tr>
-<td><code>status</code></td>
-<td>query</td>
-<td>No</td>
-<td></td>
-</tr>
-<tr>
-<td><code>limit</code></td>
-<td>query</td>
-<td>No</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="subhead">Responses</div>
-<div class="responses-mini">
-<span class="status-chip ok">200</span>
-<span class="status-chip err">400</span>
-<span class="status-chip err">401</span>
-</div>
-</div>
-<div class="endpoint__code">
-<div class="code-panel">
-<div class="code-panel__label">Request</div>
-<div class="code-panel__box">
-<div class="code-panel__title">cURL</div>
-<pre><code>curl -X GET 'https://doronpay.com/api/hub/deposit-intents/{intentCode}/events' \
-  -H 'Authorization: Bearer &lt;access_token&gt;'</code></pre>
-</div>
-</div>
-<div class="code-panel">
-<div class="code-panel__label">
-                    Example response · 200
-                  </div>
-<div class="code-panel__box">
-<div class="code-panel__title">application/json</div>
-<pre><code>{
-  "success": true,
-  "message": "Deposit events",
-  "data": {}
-}</code></pre>
-</div>
-</div>
-</div>
-</div>
-</article>
-<article class="endpoint" id="deposit-intents-post-deposit-intents-intentCode-retire">
-<div class="endpoint__head">
-<div class="endpoint__title">
-<span class="method post">POST</span>
-<span class="endpoint__path">/deposit-intents/{intentCode}/retire</span>
-</div>
-<div class="endpoint__badges">
-<span class="badge">Bearer token required</span>
-</div>
-</div>
-<div class="endpoint__body">
-<div class="endpoint__main">
-<p class="endpoint__summary">Retire deposit intent</p>
-<p class="endpoint__desc">
-                  Retire deposit intent. Retires a long-lived deposit intent and
-                  its linked address.
-                </p>
-<p class="op-id">
-                  Operation ID <code>retireDepositIntent</code> · Base
-                  URL <code>https://doronpay.com/api/hub</code>
-</p><div class="swagger-operation"><div class="swagger-meta-grid"><div class="swagger-meta-item"><span>Method</span><strong>POST</strong></div><div class="swagger-meta-item"><span>Auth</span><strong>Bearer token required</strong></div><div class="swagger-meta-item"><span>Base URL</span><code>https://doronpay.com/api/hub</code></div><div class="swagger-meta-item"><span>Full endpoint</span><code>https://doronpay.com/api/hub/deposit-intents/{intentCode}/retire</code></div></div><div class="swagger-explain"><h3>Route explanation</h3><p><strong>Purpose:</strong> Retire deposit intent. Retires a long-lived deposit intent and its linked address.</p><p><strong>When to use:</strong> Use this to register, initiate, credit, or retire a deposit workflow depending on the route.</p></div><div class="swagger-schema-card"><div class="swagger-schema-head"><h3>Input fields</h3><span>Swagger-style schema</span></div><p class="schema-intro">Body fields are derived from the request payload examples and route validation rules. Conditional fields depend on the selected rail, source type, destination type, or operation mode.</p><div class="swagger-table-wrap"><table class="swagger-fields"><thead><tr><th>Field</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>intentCode</code></td><td><span class="field-scope">path</span></td><td>string</td><td><span class="required-chip is-required">Required</span></td><td>Deposit intent code in the route path.</td></tr><tr><td><code>reason</code></td><td><span class="field-scope">body</span></td><td>string</td><td><span class="required-chip is-optional">Optional</span></td><td>Request field used by this operation.</td></tr></tbody></table></div><div class="validation-note"><strong>Validation notes:</strong> Send a JSON body matching the field schema. Required and conditional fields are validated before the handler runs.</div></div></div>
-<div class="subhead">Responses</div>
-<div class="responses-mini">
-<span class="status-chip ok">200</span>
-<span class="status-chip err">400</span>
-<span class="status-chip err">401</span>
-</div>
-</div>
-<div class="endpoint__code"><div class="code-panel"><div class="code-panel__label">Request</div><div class="code-panel__box"><div class="code-panel__title">cURL</div><pre><code>curl -X POST 'https://doronpay.com/api/hub/deposit-intents/{intentCode}/retire' \
-  -H 'Authorization: Bearer &lt;access_token&gt;' \
-  -H 'Content-Type: application/json' \
-  -d '{"reason": "Customer requested a new deposit address"}'</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Request payload · Retire deposit intent</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "reason": "Customer requested a new deposit address"
-}</code></pre></div></div><div class="code-panel"><div class="code-panel__label">Example response · 200</div><div class="code-panel__box"><div class="code-panel__title">application/json</div><pre><code>{
-  "success": true,
-  "message": "Deposit intent retired",
-  "data": {}
-}</code></pre></div></div></div>
 </div>
 </article>
 </section>
